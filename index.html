@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact List</title>
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+<link rel="stylesheet" href="1.css">
+<script src="js/items.js" defer></script>
+<script src="js/itemsOperations.js" defer></script>
+<script src="js/controller.js" defer></script>
+</head>
+<body>
+
+<div class="container mt-4 glass">
+  <h1 class="text-center title">📱 Contact Manager</h1>
+
+  <div class="text-center">
+    <img src="https://cdn-icons-png.flaticon.com/512/747/747376.png" class="logo" alt="Contact Logo">
+  </div>
+
+  <!-- FORM FIELDS -->
+  <div class="row">
+    <div class="col-md-6">
+      NAME<input id="name"    class="form-control mb-2" placeholder="👤 Name">
+      PHONE NUMBER<input id="phone"   class="form-control mb-2" placeholder="📞 Phone">
+      EMAIL<input id="email"   class="form-control mb-2" placeholder="✉️ Email">
+      ADDRESS<input id="address" class="form-control mb-2" placeholder="🏠 Address">
+    </div>
+    <div class="col-md-6">
+     AGE <input id="age"  class="form-control mb-2" type="number" placeholder="🎂 Age">
+         FAVOURITE COLOUR<input id="color" class="form-control mb-2" type="color" value="#667eea">
+      LINKIN<input id="url"  class="form-control mb-2" placeholder="🌐 Website">
+     DATE OF BIRTH <input id="dob"  class="form-control mb-2" type="date">
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      TYPE<select id="group" class="form-control mb-2">
+        <option value="Family">👨‍👩‍👧 Family</option>
+        <option value="Friends">😊 Friends</option>
+        <option value="Work">💼 Work</option>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="text-white mb-0" style="font-size:0.85rem;">⭐ Priority: <span id="priorityVal">5</span></label>
+      <input id="priority" type="range" min="1" max="10" value="5" class="form-control-range mb-2">
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="text-center mt-2">
+    <button id="add"    class="btn btn-success  btn-anim m-1">➕ Add</button>
+    <button id="delete" class="btn btn-danger   btn-anim m-1">🗑️ Delete Selected</button>
+    <button id="sort"   class="btn btn-info     btn-anim m-1">🔤 Sort A–Z</button>
+    <button id="save"   class="btn btn-warning  btn-anim m-1">💾 Save</button>
+    <button id="load"   class="btn btn-primary  btn-anim m-1">📂 Load</button>
+    <button id="export" class="btn btn-secondary btn-anim m-1">📤 Export CSV</button>
+  </div>
+
+  <!-- SEARCH -->
+  <input id="search" class="form-control mt-3" placeholder="🔍 Search contacts...">
+
+  <h5 id="total" class="mt-3 text-white text-center"></h5>
+
+  <!-- TABLE -->
+  <div class="table-responsive mt-2">
+    <table class="table table-hover mt-1">
+      <thead class="thead-dark">
+        <tr>
+          <th><input type="checkbox" id="selectAll" title="Select All"></th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Group</th>
+          <th>Priority</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Modal for editing -->
+  <div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content" style="background:rgba(255,255,255,0.95);">
+        <div class="modal-header">
+          <h5 class="modal-title">✏️ Edit Contact</h5>
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <input id="edit-name"    class="form-control mb-2" placeholder="Name">
+          <input id="edit-phone"   class="form-control mb-2" placeholder="Phone">
+          <input id="edit-email"   class="form-control mb-2" placeholder="Email">
+          <input id="edit-address" class="form-control mb-2" placeholder="Address">
+          <input id="edit-age"     class="form-control mb-2" type="number" placeholder="Age">
+          <input id="edit-url"     class="form-control mb-2" placeholder="Website">
+          <input id="edit-dob"     class="form-control mb-2" type="date">
+          <select id="edit-group"  class="form-control mb-2">
+            <option>Family</option>
+            <option>Friends</option>
+            <option>Work</option>
+          </select>
+        </div>
+        <div class="modal-footer">
+          <button id="saveEdit" class="btn btn-success">Save Changes</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>
